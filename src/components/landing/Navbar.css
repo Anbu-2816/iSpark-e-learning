@@ -1,0 +1,424 @@
+/* ===========================
+   RESET & BASE STYLES
+   =========================== */
+.isp-nav, .isp-nav ul, .isp-nav li, .isp-nav button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font: inherit;
+}
+
+.isp-nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.isp-nav {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 0.8s ease-out forwards;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+/* Scroll shadow helper — add .scrolled in JS if needed */
+.isp-nav.scrolled {
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+
+/* ===========================
+   NAVBAR CONTAINER (3 SECTIONS)
+   =========================== */
+.isp-nav .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  height: 70px;
+  animation: slideDown 0.7s ease;
+  justify-content: space-between;
+}
+
+/* Left Section - Logo */
+.isp-nav .left-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Center Section - Navigation */
+.isp-nav .desktop-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  animation: fadeInUp 1s ease;
+}
+
+/* Right Section - Dark Mode & Auth Buttons */
+.isp-nav .right-section {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  animation: fadeIn 1.2s ease;
+}
+
+/* ===========================
+   LOGO
+   =========================== */
+.isp-nav img {
+  height: 40px;
+  width: auto;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.isp-nav img:hover {
+  transform: scale(1.1) rotate(2deg);
+  filter: brightness(1.1);
+}
+
+/* ===========================
+   DESKTOP NAVIGATION BUTTONS
+   =========================== */
+.isp-nav .desktop-nav button {
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  color: #374151;
+  position: relative;
+}
+
+/* Hover underline grow */
+.isp-nav .desktop-nav button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: #6b21a8;
+  transition: width 0.3s ease, opacity 0.3s ease;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.isp-nav .desktop-nav button:hover::after {
+  width: 100%;
+  opacity: 1;
+}
+
+.isp-nav .desktop-nav button:hover {
+  background: rgba(128, 0, 128, 0.08);
+  color: #6b21a8;
+  transform: translateY(-2px);
+}
+
+.isp-nav .desktop-nav button.active {
+  background: rgba(128, 0, 128, 0.1);
+  color: #6b21a8;
+  font-weight: 600;
+}
+
+/* ===========================
+   DROPDOWN STYLES
+   =========================== */
+.isp-nav .dropdown {
+  position: relative;
+}
+
+.isp-nav .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  min-width: 220px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 20;
+}
+
+.isp-nav .dropdown:hover .dropdown-menu,
+.isp-nav .dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.isp-nav .dropdown-menu button {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  color: #374151;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.isp-nav .dropdown-menu button:hover {
+  background: rgba(128, 0, 128, 0.08);
+  color: #6b21a8;
+  transform: translateX(3px);
+}
+
+/* ===========================
+   AUTH BUTTONS
+   =========================== */
+.isp-nav .auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.isp-nav .auth-buttons button {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.isp-nav .auth-buttons .sign-in {
+  background: transparent;
+  color: #4b5563;
+}
+.isp-nav .auth-buttons .sign-in:hover {
+  color: #6b21a8;
+  transform: scale(1.05);
+}
+
+.isp-nav .auth-buttons .get-started {
+  background: #6b21a8;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(147, 51, 234, 0.2);
+}
+.isp-nav .auth-buttons .get-started:hover {
+  background: #9333ea;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   MOBILE TOGGLE BUTTON
+   =========================== */
+.isp-nav .mobile-menu-btn {
+  display: none;
+  font-size: 1.5rem;
+  padding: 4px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.isp-nav .mobile-menu-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Show mobile toggle under 768px; hide desktop stuff */
+@media (max-width: 768px) {
+  .isp-nav .desktop-nav,
+  .isp-nav .auth-buttons {
+    display: none;
+  }
+  .isp-nav .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .isp-nav .left-section,
+  .isp-nav .right-section {
+    flex: initial;
+  }
+  .isp-nav .container {
+    justify-content: space-between;
+  }
+}
+
+/* ===========================
+   MOBILE MENU
+   =========================== */
+.isp-nav .mobile-menu {
+  display: none;
+  background: #fff;
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,.05);
+  transition: max-height .3s ease, opacity .3s ease;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+}
+
+.isp-nav .mobile-menu.open {
+  display: block;
+  max-height: 600px;
+  opacity: 1;
+}
+
+/* ✅ MOBILE BUTTON FIX */
+.isp-nav .mobile-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 1rem;
+  border-radius: 6px;
+  background: transparent;
+  color: #374151;
+  margin-bottom: 8px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.isp-nav .mobile-menu button:hover {
+  background: rgba(128,0,128,.08);
+  color: #6b21a8;
+  transform: translateX(5px);
+}
+
+/* Dropdown inside mobile menu */
+.isp-nav .mobile-menu details {
+  margin: 0.25rem 0;
+}
+.isp-nav .mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  color: #374151;
+  position: relative;
+  border-radius: 6px;
+}
+.isp-nav .mobile-menu summary::marker { display: none; }
+.isp-nav .mobile-menu summary::after {
+  content: '▾';
+  position: absolute;
+  right: 16px;
+  transition: transform .2s;
+}
+.isp-nav .mobile-menu details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.isp-nav .mobile-menu .dropdown-content {
+  padding-left: 1rem;
+  border-left: 2px solid rgba(128, 0, 128, 0.1);
+  margin: 0.25rem 0 0.5rem;
+}
+.isp-nav .mobile-menu .dropdown-content button {
+  padding: 0.5rem 0;
+}
+
+/* ===========================
+   DARK MODE SUPPORT
+   =========================== */
+.dark .isp-nav {
+  background: rgba(10,10,11,0.95);
+  color: #f3f4f6;
+  backdrop-filter: blur(8px);
+}
+.dark .isp-nav .desktop-nav button {
+  color: #e5e7eb;
+}
+.dark .isp-nav .desktop-nav button:hover {
+  background: rgba(255,255,255,0.1);
+  color: #c084fc;
+}
+.dark .isp-nav .dropdown-menu,
+.dark .isp-nav .mobile-menu {
+  background: #1a1a1d;
+}
+.dark .isp-nav .dropdown-menu button,
+.dark .isp-nav .mobile-menu button {
+  color: #d1d5db;
+}
+.dark .isp-nav .dropdown-menu button:hover,
+.dark .isp-nav .mobile-menu button:hover {
+  background: rgba(255,255,255,0.1);
+  color: #c084fc;
+}
+.dark .isp-nav .auth-buttons .sign-in {
+  color: #d1d5db;
+}
+.dark .isp-nav .auth-buttons .sign-in:hover {
+  color: #c084fc;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes fadeInUp {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  0%   { transform: translateY(-20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ===========================
+   Base Nav Link
+   =========================== */
+.nav-link {
+  position: relative;
+  color: #374151;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 50px;
+  transition: color 0.3s ease, background-color 0.3s ease, border 0.3s ease;
+  text-decoration: none;
+}
+
+/* Hover Effect (No underline) */
+.nav-link:hover {
+  background: rgba(124, 58, 237, 0.08);
+  color: #7c3aed;
+}
+
+/* Remove underline completely */
+.nav-link::after {
+  display: none;
+}
+
+/* Active Nav Link */
+.nav-link-active {
+  color: #7c3aed;
+  border: 2px solid #7c3aed;
+  border-radius: 50px;
+  background: rgba(124, 58, 237, 0.08);
+}
+
+
+
+
+
+
+
+.isp-nav .auth-buttons .get-started {
+  background: #6b21a8;
+  color: #fff; /* ✅ ensures white text */
+  font-weight: 600;
+}
